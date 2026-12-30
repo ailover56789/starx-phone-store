@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarX Phone Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0a0c14;color:#fff;padding-bottom:96px}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px}
+h1{font-size:26px;margin:0}.star{color:#fbbf24}.sub{color:#94a3b8;font-size:14px;margin-top:4px}
+.hero{background:#184028;border-radius:24px;padding:24px;margin-top:20px}
+.hero h2{font-size:34px;margin:0;line-height:1.15}.hero span{color:#86efac}.hero p{color:#dcfce7}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chip{border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:#1e293b;color:#e2e8f0;cursor:pointer}
+.chip.on{background:#fbbf24;color:#000}
+.empty{border:1px solid #334155;background:#0f172a;border-radius:24px;padding:40px;text-align:center}
+.empty .ic{font-size:56px}.empty p{color:#94a3b8;font-size:14px}
+.card{border:1px solid #334155;background:#0f172a;border-radius:24px;padding:16px;display:flex;gap:16px;margin-bottom:14px}
+.card img,.ph{height:112px;width:96px;border-radius:16px;object-fit:cover;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:36px}
+.price{color:#fbbf24;font-weight:800;font-size:20px}.spec{color:#94a3b8;font-size:14px}
+.stock{font-size:12px;font-weight:700}.in{color:#4ade80}.out{color:#f87171}
+.buy{display:inline-block;margin-top:8px;background:#22c55e;color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px}
+.badges{display:flex;gap:10px;margin-top:20px}.badge{flex:1;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;text-align:center;font-size:13px;font-weight:700}
+.admin{margin-top:24px;background:#0f172a;border:1px solid #334155;border-radius:24px;padding:20px;display:none}
+.admin input{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff}
+.btn{background:#fbbf24;color:#000;border:0;font-weight:800;padding:12px 20px;border-radius:999px;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0f172a;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:14px 0;font-size:13px;font-weight:700}
+nav a{color:#e2e8f0;text-decoration:none}
+</style></head><body>
+<div class="wrap">
+<header><h1><span class="star">★</span> StarX Phone Store</h1><div class="sub">Best phones • Sahi daam • Bharosa</div></header>
+<section class="hero"><h2>Naya Phone<br><span>Chahiye?</span></h2><p>WhatsApp par batao, best daam milega!</p></section>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="badges"><div class="badge">🧾 Asli Bill</div><div class="badge">🛡️ Warranty</div><div class="badge">🚚 Fast Delivery</div></div>
+<p style="text-align:center;margin-top:24px"><button class="btn" onclick="document.getElementById('admin').style.display='block'">Admin: Phone Add Karo</button></p>
+<section class="admin" id="admin"><h3>Phone Add Karo</h3>
+<input id="n" placeholder="Phone naam (jaise Redmi Note 13)"><input id="s" placeholder="RAM / Storage (jaise 8GB / 128GB)">
+<input id="p" type="number" placeholder="Price ₹"><input id="i" placeholder="Photo link (optional)">
+<button class="btn" onclick="addPhone()">Add Karo</button>
+<p style="color:#94a3b8;font-size:13px">Note: yahan add kiya phone sirf is device par dikhega. Sabko dikhane ke liye photo aur details StarX team ko bhejo.</p></section>
+</div>
+<nav><a href="#">🏠 Home</a><a href="#">📱 Phones</a><a href="https://wa.me/919832268495">💬 WhatsApp</a></nav>
+<script>
+const WA="919832268495";let brand="Sab";
+let phones=[];try{phones=JSON.parse(localStorage.getItem("starx-phones")||"[]")}catch(e){}
+function save(){localStorage.setItem("starx-phones",JSON.stringify(phones));render()}
+function addPhone(){const n=document.getElementById("n").value,p=document.getElementById("p").value;
+if(!n||!p)return alert("Naam aur price bharo");
+phones.push({id:Date.now(),name:n,spec:document.getElementById("s").value,price:+p,stock:true,image:document.getElementById("i").value});save()}
+function toggle(id){phones=phones.map(x=>x.id===id?{...x,stock:!x.stock}:x);save()}
+function del(id){phones=phones.filter(x=>x.id!==id);save()}
+function render(){
+document.getElementById("chips").innerHTML=["Sab","Samsung","Redmi","iPhone","Vivo","Realme"].map(b=>`<button class="chip ${brand===b?"on":""}" onclick="brand='${b}';render()">${b}</button>`).join("");
+const shown=phones.filter(p=>brand==="Sab"||p.name.toLowerCase().includes(brand.toLowerCase()));
+document.getElementById("list").innerHTML=shown.length?shown.map(p=>`<article class="card">${p.image?`<img src="${p.image}" alt="">`:`<div class="ph">📱</div>`}<div><h3 style="margin:0">${p.name}</h3><div class="spec">${p.spec||""}</div><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="stock ${p.stock?"in":"out"}">${p.stock?"● In Stock":"● Out of Stock"}</div>${p.stock?`<a class="buy" href="https://wa.me/${WA}?text=${encodeURIComponent("Mujhe "+p.name+" chahiye (₹"+p.price+")")}">Buy on WhatsApp</a>`:""}<div style="margin-top:8px"><button class="chip" onclick="toggle(${p.id})">Stock badlo</button> <button class="chip" onclick="del(${p.id})">Delete</button></div></div></article>`).join("")
+:`<section class="empty"><div class="ic">📱</div><h3>Phones jald aa rahe hain!</h3><p>Listing jald hogi — WhatsApp par poochho</p></section>`}
+render();
+</script></body></html>
