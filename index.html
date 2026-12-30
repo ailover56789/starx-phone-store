@@ -41,10 +41,12 @@ nav a{color:#e2e8f0;text-decoration:none}
 <script>
 const WA="919832268495";let brand="Sab";
 const SEED=[
-{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,images:["images/iphone12promax-front.png","images/iphone12promax-back.png","images/iphone12promax-camera.png"]},
-{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,images:["images/iphone13-front.png","images/iphone13-back.png","images/iphone13-camera.png"]},
-{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,images:["images/iphone13pro-front.png","images/iphone13pro-back.png","images/iphone13pro-camera.png"]},
-{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,images:["images/iphone12mini-front.png","images/iphone12mini-back.png","images/iphone12mini-camera.png"]}];
+{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,images:["images/iphone12promax-back-real.jpg","images/iphone12promax-front-real.jpg"]},
+{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,images:["images/iphone13-back-real.jpg","images/iphone13-front-real.jpg"]},
+{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,images:["images/iphone13pro-back-real.jpg","images/iphone13pro-front-real.jpg"]},
+{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,images:["images/iphone12mini-back-real.jpg","images/iphone12mini-front-real.jpg"]},
+{id:5,name:"Apple iPhone 14 Pro Max",spec:"6GB / 256GB • Grade B- • Used",price:42260,stock:true,images:["images/iphone14promax-back-real.jpg","images/iphone14promax-front-real.jpg"]},
+{id:6,name:"Apple iPhone 12 mini",spec:"4GB / 64GB • Grade C • Used",price:10070,stock:true,images:["images/iphone12mini64-back-real.jpg"]}];
 let phones=SEED;try{const local=JSON.parse(localStorage.getItem("starx-phones")||"[]");if(local.length)phones=[...SEED,...local]}catch(e){}
 function save(){localStorage.setItem("starx-phones",JSON.stringify(phones));render()}
 function addPhone(){const n=document.getElementById("n").value,p=document.getElementById("p").value;
@@ -55,7 +57,7 @@ function del(id){phones=phones.filter(x=>x.id!==id);save()}
 function render(){
 document.getElementById("chips").innerHTML=["Sab","Samsung","Redmi","iPhone","Vivo","Realme"].map(b=>`<button class="chip ${brand===b?"on":""}" onclick="brand='${b}';render()">${b}</button>`).join("");
 const shown=phones.filter(p=>brand==="Sab"||p.name.toLowerCase().includes(brand.toLowerCase()));
-document.getElementById("list").innerHTML=shown.length?shown.map(p=>`<article class="card">${p.images?`<div class="slider"><div class="track">${p.images.map(src=>`<img src="${src}" alt="">`).join("")}</div><div class="dots">● ● ● &nbsp;← slide karo →</div></div>`:(p.image?`<img src="${p.image}" alt="" style="width:150px;height:175px;border-radius:16px;object-fit:cover">`:`<div class="ph">📱</div>`)}<div><h3 style="margin:0">${p.name}</h3><div class="spec">${p.spec||""}</div><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="stock ${p.stock?"in":"out"}">${p.stock?"● In Stock":"● Out of Stock"}</div>${p.stock?`<a class="buy" href="https://wa.me/${WA}?text=${encodeURIComponent("Mujhe "+p.name+" chahiye (₹"+p.price+")")}">Buy on WhatsApp</a>`:""}<div style="margin-top:8px"><button class="chip" onclick="toggle(${p.id})">Stock badlo</button> <button class="chip" onclick="del(${p.id})">Delete</button></div></div></article>`).join("")
+document.getElementById("list").innerHTML=shown.length?shown.map(p=>`<article class="card">${p.images?`<div class="slider"><div class="track">${p.images.map(src=>`<img src="${src}" alt="">`).join("")}</div><div class="dots">● ● &nbsp;← slide karo →</div></div>`:(p.image?`<img src="${p.image}" alt="" style="width:150px;height:175px;border-radius:16px;object-fit:cover">`:`<div class="ph">📱</div>`)}<div><h3 style="margin:0">${p.name}</h3><div class="spec">${p.spec||""}</div><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="stock ${p.stock?"in":"out"}">${p.stock?"● In Stock":"● Out of Stock"}</div>${p.stock?`<a class="buy" href="https://wa.me/${WA}?text=${encodeURIComponent("Mujhe "+p.name+" chahiye (₹"+p.price+")")}">Buy on WhatsApp</a>`:""}<div style="margin-top:8px"><button class="chip" onclick="toggle(${p.id})">Stock badlo</button> <button class="chip" onclick="del(${p.id})">Delete</button></div></div></article>`).join("")
 :`<section class="empty"><div class="ic">📱</div><h3>Phones jald aa rahe hain!</h3><p>Listing jald hogi — WhatsApp par poochho</p></section>`}
 render();
 </script></body></html>
