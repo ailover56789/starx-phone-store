@@ -41,12 +41,12 @@ nav a{color:#e2e8f0;text-decoration:none}
 <script>
 const WA="919832268495";let brand="Sab";
 const SEED=[
-{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,images:["images/iphone12promax-back-real.jpg","images/iphone12promax-front-real.jpg"]},
-{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,images:["images/iphone13-back-real.jpg","images/iphone13-front-real.jpg"]},
-{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,images:["images/iphone13pro-back-real.jpg","images/iphone13pro-front-real.jpg"]},
-{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,images:["images/iphone12mini-back-real.jpg","images/iphone12mini-front-real.jpg"]},
-{id:5,name:"Apple iPhone 14 Pro Max",spec:"6GB / 256GB • Grade B- • Used",price:42260,stock:true,images:["images/iphone14promax-back-real.jpg","images/iphone14promax-front-real.jpg"]},
-{id:6,name:"Apple iPhone 12 mini",spec:"4GB / 64GB • Grade C • Used",price:10070,stock:true,images:["images/iphone12mini64-back-real.jpg"]}];
+{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,images:["images/iphone12promax-back-real-v2.jpg","images/iphone12promax-front-real-v2.jpg"]},
+{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,images:["images/iphone13-back-real-v2.jpg","images/iphone13-front-real-v2.jpg"]},
+{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,images:["images/iphone13pro-back-real-v2.jpg","images/iphone13pro-front-real-v2.jpg"]},
+{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,images:["images/iphone12mini-back-real-v2.jpg","images/iphone12mini-front-real-v2.jpg"]},
+{id:5,name:"Apple iPhone 14 Pro Max",spec:"6GB / 256GB • Grade B- • Used",price:42260,stock:true,images:["images/iphone14promax-back-real-v2.jpg","images/iphone14promax-front-real-v2.jpg"]},
+{id:6,name:"Apple iPhone 12 mini",spec:"4GB / 64GB • Grade C • Used",price:10070,stock:true,images:["images/iphone12mini64-back-real-v2.jpg"]}];
 let phones=SEED;try{const local=JSON.parse(localStorage.getItem("starx-phones")||"[]");if(local.length)phones=[...SEED,...local]}catch(e){}
 function save(){localStorage.setItem("starx-phones",JSON.stringify(phones));render()}
 function addPhone(){const n=document.getElementById("n").value,p=document.getElementById("p").value;
