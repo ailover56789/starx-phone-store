@@ -40,7 +40,12 @@ nav a{color:#e2e8f0;text-decoration:none}
 <nav><a href="#">🏠 Home</a><a href="#">📱 Phones</a><a href="https://wa.me/919832268495">💬 WhatsApp</a></nav>
 <script>
 const WA="919832268495";let brand="Sab";
-let phones=[];try{phones=JSON.parse(localStorage.getItem("starx-phones")||"[]")}catch(e){}
+const SEED=[
+{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,image:""},
+{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,image:""},
+{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,image:""},
+{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,image:""}];
+let phones=SEED;try{const local=JSON.parse(localStorage.getItem("starx-phones")||"[]");if(local.length)phones=[...SEED,...local]}catch(e){}
 function save(){localStorage.setItem("starx-phones",JSON.stringify(phones));render()}
 function addPhone(){const n=document.getElementById("n").value,p=document.getElementById("p").value;
 if(!n||!p)return alert("Naam aur price bharo");
