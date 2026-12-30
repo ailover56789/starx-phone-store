@@ -13,7 +13,7 @@ h1{font-size:26px;margin:0}.star{color:#fbbf24}.sub{color:#94a3b8;font-size:14px
 .empty{border:1px solid #334155;background:#0f172a;border-radius:24px;padding:40px;text-align:center}
 .empty .ic{font-size:56px}.empty p{color:#94a3b8;font-size:14px}
 .card{border:1px solid #334155;background:#0f172a;border-radius:24px;padding:16px;display:flex;gap:16px;margin-bottom:14px}
-.card img,.ph{height:112px;width:96px;border-radius:16px;object-fit:cover;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:36px}
+.slider{width:150px;flex:none}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.track img{width:150px;height:175px;object-fit:cover;scroll-snap-align:start;flex:none}.dots{text-align:center;color:#fbbf24;font-size:11px;margin-top:4px}.ph{height:175px;width:150px;border-radius:16px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:36px}
 .price{color:#fbbf24;font-weight:800;font-size:20px}.spec{color:#94a3b8;font-size:14px}
 .stock{font-size:12px;font-weight:700}.in{color:#4ade80}.out{color:#f87171}
 .buy{display:inline-block;margin-top:8px;background:#22c55e;color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px}
@@ -41,10 +41,10 @@ nav a{color:#e2e8f0;text-decoration:none}
 <script>
 const WA="919832268495";let brand="Sab";
 const SEED=[
-{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,image:"images/iphone12promax.png"},
-{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,image:"images/iphone13.png"},
-{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,image:"images/iphone13pro.png"},
-{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,image:"images/iphone12mini.png"}];
+{id:1,name:"Apple iPhone 12 Pro Max",spec:"6GB / 256GB • Grade C+ • Used",price:26610,stock:true,images:["images/iphone12promax-front.png","images/iphone12promax-back.png","images/iphone12promax-camera.png"]},
+{id:2,name:"Apple iPhone 13",spec:"4GB / 128GB • Grade B • Used",price:20300,stock:true,images:["images/iphone13-front.png","images/iphone13-back.png","images/iphone13-camera.png"]},
+{id:3,name:"Apple iPhone 13 Pro",spec:"6GB / 256GB • Grade C+ • Used",price:34790,stock:true,images:["images/iphone13pro-front.png","images/iphone13pro-back.png","images/iphone13pro-camera.png"]},
+{id:4,name:"Apple iPhone 12 mini",spec:"4GB / 128GB • Grade C+ • Used",price:15540,stock:true,images:["images/iphone12mini-front.png","images/iphone12mini-back.png","images/iphone12mini-camera.png"]}];
 let phones=SEED;try{const local=JSON.parse(localStorage.getItem("starx-phones")||"[]");if(local.length)phones=[...SEED,...local]}catch(e){}
 function save(){localStorage.setItem("starx-phones",JSON.stringify(phones));render()}
 function addPhone(){const n=document.getElementById("n").value,p=document.getElementById("p").value;
@@ -55,7 +55,7 @@ function del(id){phones=phones.filter(x=>x.id!==id);save()}
 function render(){
 document.getElementById("chips").innerHTML=["Sab","Samsung","Redmi","iPhone","Vivo","Realme"].map(b=>`<button class="chip ${brand===b?"on":""}" onclick="brand='${b}';render()">${b}</button>`).join("");
 const shown=phones.filter(p=>brand==="Sab"||p.name.toLowerCase().includes(brand.toLowerCase()));
-document.getElementById("list").innerHTML=shown.length?shown.map(p=>`<article class="card">${p.image?`<img src="${p.image}" alt="">`:`<div class="ph">📱</div>`}<div><h3 style="margin:0">${p.name}</h3><div class="spec">${p.spec||""}</div><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="stock ${p.stock?"in":"out"}">${p.stock?"● In Stock":"● Out of Stock"}</div>${p.stock?`<a class="buy" href="https://wa.me/${WA}?text=${encodeURIComponent("Mujhe "+p.name+" chahiye (₹"+p.price+")")}">Buy on WhatsApp</a>`:""}<div style="margin-top:8px"><button class="chip" onclick="toggle(${p.id})">Stock badlo</button> <button class="chip" onclick="del(${p.id})">Delete</button></div></div></article>`).join("")
+document.getElementById("list").innerHTML=shown.length?shown.map(p=>`<article class="card">${p.images?`<div class="slider"><div class="track">${p.images.map(src=>`<img src="${src}" alt="">`).join("")}</div><div class="dots">● ● ● &nbsp;← slide karo →</div></div>`:(p.image?`<img src="${p.image}" alt="" style="width:150px;height:175px;border-radius:16px;object-fit:cover">`:`<div class="ph">📱</div>`)}<div><h3 style="margin:0">${p.name}</h3><div class="spec">${p.spec||""}</div><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="stock ${p.stock?"in":"out"}">${p.stock?"● In Stock":"● Out of Stock"}</div>${p.stock?`<a class="buy" href="https://wa.me/${WA}?text=${encodeURIComponent("Mujhe "+p.name+" chahiye (₹"+p.price+")")}">Buy on WhatsApp</a>`:""}<div style="margin-top:8px"><button class="chip" onclick="toggle(${p.id})">Stock badlo</button> <button class="chip" onclick="del(${p.id})">Delete</button></div></div></article>`).join("")
 :`<section class="empty"><div class="ic">📱</div><h3>Phones jald aa rahe hain!</h3><p>Listing jald hogi — WhatsApp par poochho</p></section>`}
 render();
 </script></body></html>
